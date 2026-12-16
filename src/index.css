@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+/* ── ViceHack 2027 (GTA 6 / Leonida) Design System ─────────────────────── */
+
+@theme {
+  --color-vice-pink: #FF2E93;
+  --color-vice-pink-dark: #D91A7A;
+  --color-vice-orange: #FF7A38;
+  --color-vice-cyan: #00E5FF;
+  --color-vice-cyan-dark: #0891B2;
+  --color-vice-gold: #FFD166;
+  --color-vice-purple: #7C3AED;
+  --color-vice-black: #110B20;
+  --color-vice-dark-bg: #0A0614;
+  --color-vice-dark-card: #140D26;
+  --color-vice-dark-surface: #1F1638;
+  --color-vice-gray: #A69EC0;
+  --color-vice-green: #22C55E;
+  --font-family-display: 'Bebas Neue', 'Chakra Petch', sans-serif;
+  --font-family-tech: 'Chakra Petch', sans-serif;
+  --font-family-body: 'Inter', system-ui, sans-serif;
+}
+
+/* ── Base Layer ────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-family-body);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    @apply bg-[#FFFBF7] text-vice-black;
+  }
+
+  body.dark {
+    @apply bg-vice-dark-bg text-white;
+  }
+}
+
+/* ── Vice City / Leonida Keyframes ─────────────────────────────────────── */
+@keyframes star-pulse {
+  0%, 100% { transform: scale(1) rotate(0deg); filter: drop-shadow(0 0 8px rgba(255, 46, 147, 0.7)); }
+  50% { transform: scale(1.12) rotate(12deg); filter: drop-shadow(0 0 18px rgba(0, 229, 255, 0.9)); }
+}
+
+@keyframes radar-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-10px) rotate(4deg); }
+  75% { transform: translateY(6px) rotate(-3deg); }
+}
+
+@keyframes neon-glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(255, 46, 147, 0.35), 0 0 22px rgba(255, 122, 56, 0.2); }
+  50% { box-shadow: 0 0 24px rgba(255, 46, 147, 0.75), 0 0 46px rgba(0, 229, 255, 0.35); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-star-pulse {
+  animation: star-pulse 2.2s ease-in-out infinite;
+}
+
+.animate-radar-spin {
+  animation: radar-spin 2.4s linear infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-neon-glow {
+  animation: neon-glow 2.4s ease-in-out infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.6s ease-out both;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 0.6s ease-out both;
+}
+
+/* ── Respect Reduced Motion ───────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html { scroll-behavior: auto; }
+}
+
+/* ── Typography Utilities ─────────────────────────────────────────────── */
+.font-vice {
+  font-family: var(--font-family-display);
+  letter-spacing: 0.06em;
+}
+
+.font-tech {
+  font-family: var(--font-family-tech);
+}
+
+/* ── Vice Synthwave Grid Backdrop ─────────────────────────────────────── */
+.vice-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(0, 229, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 46, 147, 0.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ── Card Hover Effects ───────────────────────────────────────────────── */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(255, 46, 147, 0.14), 0 8px 20px rgba(0, 229, 255, 0.1);
+}
+
+/* ── Vice Art Deco Neon Card Border ───────────────────────────────────── */
+.vice-border {
+  border: 2px solid rgba(255, 46, 147, 0.75);
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.vice-border::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #FF2E93, #FF7A38, #FFD166, #00E5FF, #FF2E93);
+  background-size: 200%;
+  animation: shimmer 3.5s linear infinite;
+}
+
+/* ── Scrollbar Styling ────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0614;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #FF2E93, #00E5FF);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FF2E93;
+}
+
+/* ── Focus Styles for Accessibility ───────────────────────────────────── */
+:focus-visible {
+  outline: 3px solid #00E5FF;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Skip Link ────────────────────────────────────────────────────────── */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  padding: 12px 24px;
+  background: #FF2E93;
+  color: white;
+  font-weight: 700;
+  border-radius: 0 0 8px 8px;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 0;
+}
